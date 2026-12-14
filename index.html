@@ -44,6 +44,32 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber);b
 .slot.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
 .slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .hint{color:var(--mut);font-size:.9rem;margin-top:9px}
+.agenda-card{background:#fff;border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,42px);box-shadow:0 30px 60px rgba(60,42,20,.08)}
+.days{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;border:1px solid var(--line);background:#fdfcfa;border-radius:18px;padding:10px 16px;font:inherit;cursor:pointer;text-align:center;min-width:84px;transition:.15s;color:var(--ink)}
+.day small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.day b{font-family:Fraunces,serif;font-size:1.05rem;font-weight:600}
+.day:hover{border-color:var(--amber)}
+.day.sel{background:var(--ink);color:#fff;border-color:var(--ink)}.day.sel small{color:#f0c48c}
+.day .dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--amber2);margin:5px auto 0}
+.day .dot.off{background:transparent}
+.agenda-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 6px}
+.agenda-head h3{font-family:Fraunces,serif;font-size:1.45rem;font-weight:600;text-transform:capitalize}
+.agenda-sum{color:var(--amber);font-weight:700;font-size:.92rem}
+.arow{display:flex;align-items:center;gap:16px;width:100%;padding:15px 6px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;text-align:left;color:var(--ink)}
+.arow:last-child{border-bottom:0}
+.arow .hora{font-family:Fraunces,serif;font-size:1.35rem;font-weight:600;min-width:76px}
+.arow .st{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600}
+.arow .st i{width:9px;height:9px;border-radius:50%;background:#7a9a4e;flex:0 0 auto}
+.arow.ocupado .st{color:var(--mut)}.arow.ocupado .st i{background:#c9bda9}
+.arow.passado{opacity:.45}.arow.passado .st{color:var(--mut)}.arow.passado .st i{background:#c9bda9}
+.arow .go{margin-left:auto;font-weight:700;font-size:.9rem;color:var(--amber);white-space:nowrap}
+button.arow{cursor:pointer;border-radius:14px}
+button.arow:hover{background:#fbf6ee}
+.agenda-empty{color:var(--mut);padding:26px 6px 10px;font-size:1rem}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;color:var(--mut);font-size:.85rem}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:9px;height:9px;border-radius:50%}
+
 .ok{display:none;margin-top:20px;background:#f4f8f1;border:1px solid #d7e5cb;color:#3f6212;border-radius:16px;padding:16px 18px;font-weight:600}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
 .step{border-top:1px solid var(--line);padding-top:22px}.step b{font-family:Fraunces,serif;font-size:1.2rem;font-weight:600;display:block;margin-bottom:6px}
@@ -53,17 +79,17 @@ footer .flogo{font-family:Fraunces,serif;font-size:1.5rem;color:#fff;margin-bott
 footer .cred{margin-top:22px;font-size:.86rem;opacity:.6}
 @media(max-width:820px){.logo{font-size:1.05rem;white-space:nowrap}.nav .btn{white-space:nowrap;padding:9px 16px!important;font-size:.88rem}.split{grid-template-columns:1fr;gap:34px}.steps{grid-template-columns:1fr;gap:22px}.links{display:none}section{padding:70px 22px}.hero-in{padding:130px 22px 60px}.nav{padding:14px 22px}}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
-@media(prefers-color-scheme:dark){:root{--bg:#171310;--ink:#f3ece2;--mut:#b3a48f;--line:#33291f}header{background:rgba(23,19,16,.88)}.bookwrap{background:#201913}input,select,textarea,.slot{background:#171310;color:var(--ink)}.btn{background:#f3ece2;color:#171310}.btn:hover{background:var(--amber2);color:#171310}.slot.sel{background:#f3ece2;color:#171310}}
+@media(prefers-color-scheme:dark){:root{--bg:#171310;--ink:#f3ece2;--mut:#b3a48f;--line:#33291f}header{background:rgba(23,19,16,.88)}.bookwrap,.agenda-card{background:#201913}.day{background:#171310}.day.sel{background:#f3ece2;color:#171310}button.arow:hover{background:#2a2016}input,select,textarea,.slot{background:#171310;color:var(--ink)}.btn{background:#f3ece2;color:#171310}.btn:hover{background:var(--amber2);color:#171310}.slot.sel{background:#f3ece2;color:#171310}}
 </style></head><body>
 <header><div class="nav"><div class="logo">Gustavo <i>Massoterapia</i></div>
-<nav class="links"><a href="#servicos">Tratamentos</a><a href="#como">Como funciona</a><a href="#agendar">Agendar</a></nav>
+<nav class="links"><a href="#servicos">Tratamentos</a><a href="#agenda">Agenda</a><a href="#como">Como funciona</a><a href="#agendar">Agendar</a></nav>
 <a class="btn" href="#agendar" style="padding:10px 20px">Agendar horário</a></div></header>
 
 <div class="hero"><div class="hero-in">
 <p class="eyebrow">Cajazeiras · Paraíba</p>
 <h1>A cura através<br>do <em>toque</em>.</h1>
 <p>Eu sou o Gustavo. Aqui você escolhe sua massagem, vê os horários que estão livres de verdade e agenda em menos de um minuto — sem conversa indo e voltando, sem horário duplicado.</p>
-<div class="cta"><a class="btn" href="#agendar">Ver horários livres</a>
+<div class="cta"><a class="btn" href="#agenda">Ver agenda de hoje</a>
 <a class="btn light" href="https://www.instagram.com/massoterapeuta_gustavo_" target="_blank" rel="noopener">@massoterapeuta_gustavo_</a></div>
 </div><span class="selo">Foto ilustrativa</span></div>
 
@@ -73,6 +99,16 @@ footer .cred{margin-top:22px;font-size:.86rem;opacity:.6}
 <div class="svc"><h3><span>01</span>Massagem Relaxante</h3><p>Para desacelerar, soltar a tensão do dia e sair renovado. Ideal para quem vive na correria e precisa respirar.</p></div>
 <div class="svc"><h3><span>02</span>Massagem Desportiva</h3><p>Para quem treina e quer recuperar o corpo, aliviar a musculatura e voltar mais leve para o próximo treino.</p></div>
 </div></div></section>
+
+
+<section id="agenda" style="padding-top:20px"><p class="kicker">Agenda</p>
+<h2>Agenda de hoje</h2><p class="sub">Veja os horários do dia em tempo real. Toque num horário disponível para agendar na hora.</p>
+<div class="agenda-card">
+<div class="days" id="agendaDays" role="tablist" aria-label="Escolher dia"></div>
+<div class="agenda-head"><h3 id="agendaTitle"></h3><span class="agenda-sum" id="agendaSum"></span></div>
+<div id="agendaList"></div>
+<div class="legend"><span><i style="background:#7a9a4e"></i>Disponível</span><span><i style="background:#c9bda9"></i>Reservado ou já passou</span></div>
+</div></section>
 
 <section id="agendar" style="padding-top:20px"><p class="kicker">Agendamento</p>
 <h2>Escolha seu horário</h2><p class="sub">Horário que já foi reservado aparece bloqueado — assim ninguém marca por cima de ninguém.</p>
@@ -107,7 +143,7 @@ const cfg=()=>{try{return {...DEF,...JSON.parse(localStorage.getItem('gustavo_co
 const bookings=()=>{try{return JSON.parse(localStorage.getItem('gustavo_bookings')||'[]')}catch(e){return[]}};
 let chosen='';
 const dataEl=document.getElementById('data'),slotsEl=document.getElementById('slots'),hint=document.getElementById('slotHint');
-const hoje=new Date();const iso=d=>d.toISOString().slice(0,10);
+const hoje=new Date();const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 dataEl.min=iso(hoje);
 function render(){
   chosen='';slotsEl.innerHTML='';
@@ -138,6 +174,55 @@ document.getElementById('form').addEventListener('submit',e=>{
   const msg=`Oi, Gustavo! Sou ${b.nome}. Acabei de agendar pela sua página: ${b.servico}, ${dt} às ${b.hora}.${b.obs?' Obs.: '+b.obs:''} Pode confirmar?`;
   const ok=document.getElementById('ok');ok.style.display='block';
   ok.textContent=`Horário reservado, ${b.nome.split(' ')[0]}! ${b.servico} em ${dt} às ${b.hora}. Abrindo seu WhatsApp para confirmar comigo...`;
-  render();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+  render();renderAgenda();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
 });
+
+// --- Agenda diária ---
+let agendaDate=iso(new Date());
+function estadoHorarios(v){
+  const c=cfg(),d=new Date(v+'T12:00:00');
+  const atende=c.dias.includes(d.getDay())&&!c.bloqueios.includes(v);
+  const ocupados=new Set(bookings().filter(b=>b.data===v&&b.status!=='cancelado').map(b=>b.hora));
+  const agora=new Date();
+  return {atende,lista:c.horarios.map(h=>({h,estado:!atende?'fechado':ocupados.has(h)?'ocupado':(v===iso(agora)&&h<=agora.toTimeString().slice(0,5))?'passado':'livre'}))};
+}
+function renderAgenda(){
+  const daysEl=document.getElementById('agendaDays'),listEl=document.getElementById('agendaList');
+  const titleEl=document.getElementById('agendaTitle'),sumEl=document.getElementById('agendaSum');
+  daysEl.innerHTML='';
+  const hoje=new Date();
+  for(let i=0;i<7;i++){
+    const t=new Date(hoje);t.setDate(hoje.getDate()+i);const v=iso(t);
+    const b=document.createElement('button');b.type='button';b.className='day'+(v===agendaDate?' sel':'');
+    const rotulo=i===0?'Hoje':i===1?'Amanhã':t.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
+    const livres=estadoHorarios(v).lista.filter(x=>x.estado==='livre').length;
+    b.innerHTML='<small>'+rotulo+'</small><b>'+t.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','')+'</b><span class="dot'+(livres?'':' off')+'"></span>';
+    b.onclick=()=>{agendaDate=v;renderAgenda()};
+    daysEl.appendChild(b);
+  }
+  const d=new Date(agendaDate+'T12:00:00');
+  titleEl.textContent=(agendaDate===iso(hoje)?'Hoje · ':'')+d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+  const {atende,lista}=estadoHorarios(agendaDate);
+  listEl.innerHTML='';
+  if(!atende){sumEl.textContent='';listEl.innerHTML='<p class="agenda-empty">Nesse dia eu não atendo. Escolha outro dia aqui em cima para ver os horários livres.</p>';return}
+  const livres=lista.filter(x=>x.estado==='livre').length;
+  sumEl.textContent=livres?livres+' horário(s) livre(s)':'Agenda cheia nesse dia';
+  lista.forEach(({h,estado})=>{
+    const livre=estado==='livre';
+    const row=document.createElement(livre?'button':'div');
+    row.className='arow'+(estado==='ocupado'?' ocupado':estado==='passado'?' passado':'');
+    if(livre)row.type='button';
+    row.innerHTML='<span class="hora">'+h+'</span><span class="st"><i></i>'+(livre?'Disponível':estado==='ocupado'?'Reservado':'Já passou')+'</span>'+(livre?'<span class="go">Agendar →</span>':'');
+    if(livre)row.onclick=()=>{
+      dataEl.value=agendaDate;render();
+      const btn=[...slotsEl.children].find(x=>x.textContent===h&&!x.disabled);
+      if(btn)btn.click();
+      document.getElementById('agendar').scrollIntoView({behavior:'smooth'});
+      setTimeout(()=>document.getElementById('nome').focus({preventScroll:true}),650);
+    };
+    listEl.appendChild(row);
+  });
+}
+renderAgenda();
+window.addEventListener('storage',e=>{if(e.key==='gustavo_bookings'||e.key==='gustavo_config'){renderAgenda();render()}});
 </script></body></html>

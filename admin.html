@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel do Gustavo — Agendamentos</title><style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#fffaf3;color:#2b2118;line-height:1.55;padding:22px}
+.wrap{max-width:860px;margin:auto}h1{font-size:1.7rem;letter-spacing:-.02em}h2{font-size:1.2rem;margin:26px 0 10px}
+.card{background:#fff;border:1px solid #f3e2c7;border-radius:22px;padding:24px;margin-top:16px;box-shadow:0 12px 30px rgba(154,52,18,.07)}
+label{font-weight:700;display:block;margin:14px 0 6px}input,textarea{width:100%;padding:12px 14px;border:1.5px solid #ecd9ba;border-radius:12px;font:inherit}
+.btn{border:0;cursor:pointer;font-weight:700;border-radius:999px;padding:11px 20px;background:linear-gradient(90deg,#f97316,#ec4899);color:#fff;font:inherit}
+.btn.ghost{background:#fff;color:#2b2118;border:1px solid #ecd9ba}.btn.small{padding:7px 14px;font-size:.9rem}
+.dias{display:flex;flex-wrap:wrap;gap:8px}.dia{border:1.5px solid #ecd9ba;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600}
+.dia.on{background:#4d7c0f;color:#fff;border-color:transparent}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #f7ead2;flex-wrap:wrap}
+.tag{font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#166534}.tag.off{background:#fee2e2;color:#991b1b}
+.muted{color:#8a725a;font-size:.93rem}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bell{position:relative;background:#fff;border:1px solid #ecd9ba;border-radius:999px;width:44px;height:44px;font-size:1.15rem;cursor:pointer}
+.badge{position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
+#news{display:none}.news-item{padding:12px 0;border-bottom:1px solid #f7ead2}.novo{background:#f97316;color:#fff;font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 8px}
+@media(prefers-color-scheme:dark){body{background:#1c1410;color:#fff7ed}.card{background:#2a1e16;border-color:#3f2d20}input,textarea,.dia,.bell,.btn.ghost{background:#1c1410;color:#fff7ed;border-color:#57402c}}
+</style></head><body><div class="wrap">
+<div id="login" class="card" style="max-width:420px;margin:8vh auto">
+<h1>Seu painel, Gustavo 🍃</h1><p class="muted">Entre para ver seus agendamentos e ajustar seus horários.</p>
+<label>Usuário</label><input id="u" autocomplete="username"><label>Senha</label><input id="p" type="password" autocomplete="current-password">
+<p style="margin-top:18px"><button class="btn" id="entrar" style="width:100%">Entrar</button></p><p class="muted" id="erro" style="margin-top:10px"></p></div>
+
+<div id="panel" style="display:none">
+<div class="top"><div><h1>Seus agendamentos 🌞</h1><p class="muted">Horário reservado sai da página na hora. Você ajusta tudo aqui.</p></div>
+<div style="display:flex;gap:10px;align-items:center"><button class="bell" id="bell" title="Novidades do seu painel">🔔<span class="badge" id="badge" style="display:none"></span></button><button class="btn ghost small" id="sair">Sair</button></div></div>
+
+<div class="card" id="news"><h2 style="margin-top:0">Novidades do seu painel</h2><div id="newsList"></div></div>
+
+<div class="card"><h2 style="margin-top:0">Próximos atendimentos</h2><div id="lista"></div></div>
+
+<div class="card"><h2 style="margin-top:0">Seus dias e horários</h2>
+<label>Dias em que você atende</label><div class="dias" id="dias"></div>
+<label>Horários oferecidos (um por linha, ex.: 08:00)</label><textarea id="horarios" rows="5"></textarea>
+<p style="margin-top:14px"><button class="btn" id="salvarCfg">Salvar dias e horários</button></p><p class="muted" id="cfgOk"></p></div>
+
+<div class="card"><h2 style="margin-top:0">Folgas e bloqueios</h2>
+<label>Bloquear uma data (folga, viagem, compromisso)</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><input type="date" id="bloqData" style="flex:1;min-width:180px"><button class="btn" id="bloqAdd">Bloquear data</button></div>
+<div id="bloqLista"></div></div>
+</div></div>
+<script src="assets/js/novidades.js"></script><script>
+const DEF={dias:[1,2,3,4,5,6],horarios:['08:00','09:30','11:00','14:00','15:30','17:00','18:30'],bloqueios:[]};
+const cfg=()=>{try{return {...DEF,...JSON.parse(localStorage.getItem('gustavo_config')||'{}')}}catch(e){return {...DEF}}};
+const saveCfg=c=>localStorage.setItem('gustavo_config',JSON.stringify(c));
+const bookings=()=>{try{return JSON.parse(localStorage.getItem('gustavo_bookings')||'[]')}catch(e){return[]}};
+const NOMES=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+function show(){const on=sessionStorage.getItem('gustavo_admin')==='1';login.style.display=on?'none':'block';panel.style.display=on?'block':'none';if(on){renderAll();renderNews()}}
+entrar.onclick=()=>{if(u.value.trim()==='gustavo'&&p.value==='demo123'){sessionStorage.setItem('gustavo_admin','1');show()}else erro.textContent='Usuário ou senha não conferem. Tenta de novo.'};
+sair.onclick=()=>{sessionStorage.removeItem('gustavo_admin');show()};
+function renderAll(){
+ const c=cfg();
+ dias.innerHTML=NOMES.map((n,i)=>`<button type="button" class="dia ${c.dias.includes(i)?'on':''}" data-d="${i}">${n}</button>`).join('');
+ dias.querySelectorAll('.dia').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ horarios.value=c.horarios.join('\n');
+ const hoje=new Date().toISOString().slice(0,10);
+ const prox=bookings().filter(b=>b.data>=hoje).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ lista.innerHTML=prox.length?prox.map(b=>`<div class="item"><div><b>${new Date(b.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})} às ${b.hora}</b> — ${b.servico}<br><span class="muted">${b.nome} · ${b.fone}${b.obs?' · '+b.obs:''}</span></div><div style="display:flex;gap:8px;align-items:center"><span class="tag ${b.status==='cancelado'?'off':''}">${b.status==='cancelado'?'cancelado':'reservado'}</span>${b.status!=='cancelado'?`<button class="btn ghost small" data-cancel="${b.id}">Cancelar</button>`:''}</div></div>`).join(''):'<p class="muted">Nenhum agendamento por enquanto. Quando alguém reservar na página, aparece aqui. 🍃</p>';
+ lista.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{if(!confirm('Cancelar este agendamento? O horário volta a ficar livre na página.'))return;const all=bookings();const t=all.find(x=>x.id==b.dataset.cancel);if(t)t.status='cancelado';localStorage.setItem('gustavo_bookings',JSON.stringify(all));renderAll()});
+ bloqLista.innerHTML=c.bloqueios.length?c.bloqueios.slice().sort().map(d=>`<div class="item"><span>🚫 ${new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}</span><button class="btn ghost small" data-unbloq="${d}">Desbloquear</button></div>`).join(''):'<p class="muted">Nenhuma folga bloqueada.</p>';
+ bloqLista.querySelectorAll('[data-unbloq]').forEach(b=>b.onclick=()=>{const cc=cfg();cc.bloqueios=cc.bloqueios.filter(x=>x!==b.dataset.unbloq);saveCfg(cc);renderAll()});
+}
+salvarCfg.onclick=()=>{const c=cfg();c.dias=[...dias.querySelectorAll('.dia.on')].map(b=>+b.dataset.d);
+ c.horarios=[...new Set(horarios.value.split(/\s+/).map(s=>s.trim()).filter(s=>/^\d{2}:\d{2}$/.test(s)))].sort();
+ saveCfg(c);cfgOk.textContent='Salvo! A página já mostra os novos dias e horários. 🌞';renderAll()};
+bloqAdd.onclick=()=>{if(!bloqData.value)return;const c=cfg();if(!c.bloqueios.includes(bloqData.value))c.bloqueios.push(bloqData.value);saveCfg(c);bloqData.value='';renderAll()};
+function renderNews(){
+ const lidas=JSON.parse(localStorage.getItem('gustavo_news_lidas')||'[]');
+ const novas=(window.NOVIDADES||[]).filter(n=>!lidas.includes(n.id));
+ badge.style.display=novas.length?'grid':'none';badge.textContent=novas.length;
+ newsList.innerHTML=(window.NOVIDADES||[]).map(n=>`<div class="news-item"><b>${n.titulo}</b> ${lidas.includes(n.id)?'':'<span class="novo">Novo</span>'} <span class="muted">${n.data}</span><p>${n.texto}</p><p class="muted"><b>Como usar:</b> ${n.comoUsar}</p></div>`).join('');
+}
+bell.onclick=()=>{news.style.display=news.style.display==='block'?'none':'block';
+ localStorage.setItem('gustavo_news_lidas',JSON.stringify((window.NOVIDADES||[]).map(n=>n.id)));renderNews()};
+show();
+</script></body></html>

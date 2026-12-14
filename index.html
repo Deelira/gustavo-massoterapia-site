@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gustavo Massoterapia — Agende sua massagem em Cajazeiras</title>
+<meta name="description" content="Massagem relaxante e desportiva em Cajazeiras-PB. Escolha o serviço, a data e o horário disponível e agende sem conflito.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:84px}body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#2b2118;background:#fffaf3;line-height:1.6}
+:root{--sol:#f59e0b;--coral:#f97316;--rosa:#ec4899;--roxo:#7c3aed;--verde:#4d7c0f;--creme:#fffaf3;--areia:#fdeeda}
+header{position:fixed;inset:0 0 auto;z-index:10;background:rgba(255,250,243,.88);backdrop-filter:blur(12px);border-bottom:1px solid #f3e2c7}
+.nav{max-width:1080px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:800;letter-spacing:.02em}.logo span{background:linear-gradient(90deg,var(--coral),var(--rosa),var(--roxo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a{color:#2b2118;text-decoration:none;font-weight:600;font-size:.95rem}.links{display:flex;gap:20px}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px;background:linear-gradient(90deg,var(--coral),var(--rosa));color:#fff;box-shadow:0 10px 24px rgba(249,115,22,.28)}
+.btn.ghost{background:#fff;color:#2b2118;border:1px solid #f0d9b8;box-shadow:none}
+.hero{min-height:92svh;display:grid;place-items:center;text-align:center;padding:120px 22px 70px;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff7e8 0%,#ffe4c7 38%,#ffd3b6 62%,#fbcfe8 100%)}
+.sun{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fde68a,#f59e0b 55%,#f97316);position:absolute;left:50%;top:16%;transform:translateX(-50%);opacity:.85;filter:blur(.4px)}
+.hills{position:absolute;left:-10%;right:-10%;bottom:-70px;height:230px;background:radial-gradient(ellipse at 20% 100%,#84cc16 0 38%,transparent 39%),radial-gradient(ellipse at 80% 100%,#4d7c0f 0 42%,transparent 43%),linear-gradient(180deg,transparent 45%,#365314);opacity:.9;border-radius:50% 50% 0 0}
+.hero-in{position:relative;max-width:760px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:#9a3412}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;letter-spacing:-.03em;margin:14px 0}h1 em{font-style:normal;background:linear-gradient(90deg,var(--coral),var(--rosa),var(--roxo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.13rem;max-width:620px;margin:0 auto 28px}.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{max-width:1080px;margin:auto;padding:76px 22px}h2{font-size:clamp(1.8rem,4.5vw,2.6rem);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}.sub{color:#6b5844;max-width:640px;margin-bottom:34px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.card{background:#fff;border:1px solid #f3e2c7;border-radius:24px;padding:28px;box-shadow:0 14px 34px rgba(154,52,18,.07)}
+.card .ico{font-size:2rem}.card h3{margin:10px 0 6px;font-size:1.3rem}.card p{color:#6b5844}
+.booking{background:linear-gradient(180deg,#fff,#fff4e5);border:1px solid #f3e2c7;border-radius:30px;padding:clamp(22px,4vw,42px);box-shadow:0 24px 50px rgba(154,52,18,.10)}
+label{font-weight:700;display:block;margin:18px 0 8px}input,select,textarea{width:100%;padding:14px 16px;border:1.5px solid #ecd9ba;border-radius:14px;font:inherit;background:#fff;color:#2b2118}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(249,115,22,.25);border-color:var(--coral)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}.links{display:none}}
+.slots{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.slot{border:1.5px solid #ecd9ba;background:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.slot.sel{background:linear-gradient(90deg,var(--coral),var(--rosa));color:#fff;border-color:transparent}
+.slot:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed;background:#faf3e7}
+.hint{color:#8a725a;font-size:.92rem;margin-top:8px}.ok{display:none;margin-top:20px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:16px;padding:16px 18px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.step b{display:block;font-size:1.05rem;margin-bottom:4px}.step{color:#6b5844}.step span{font-size:1.6rem}
+footer{background:#2b2118;color:#fdeeda;text-align:center;padding:44px 22px}footer a{color:#fdba74}
+@media(prefers-color-scheme:dark){body{background:#1c1410;color:#fff7ed}header{background:rgba(28,20,16,.9);border-color:#3f2d20}.nav a{color:#fff7ed}.card,.booking{background:#2a1e16;border-color:#3f2d20}.card p,.sub,.step{color:#d6c3ae}input,select,textarea,.slot{background:#1c1410;color:#fff7ed;border-color:#57402c}.btn.ghost{background:#2a1e16;color:#fff7ed}}
+</style></head><body>
+<header><div class="nav"><div class="logo">Gustavo <span>Massoterapia</span> 🍃</div><nav class="links"><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#agendar">Agendar</a></nav><a class="btn" href="#agendar" style="padding:10px 18px">Agendar horário</a></div></header>
+
+<div class="hero"><div class="sun"></div><div class="hills"></div><div class="hero-in">
+<p class="eyebrow">Cajazeiras · Paraíba 🌞</p>
+<h1>Transmitindo a cura<br>através do <em>toque</em> 💆🏽‍♂️</h1>
+<p>Eu sou o Gustavo. Aqui você escolhe sua massagem, vê os horários que estão livres de verdade e agenda em menos de um minuto — sem conversa indo e voltando, sem horário duplicado.</p>
+<div class="cta"><a class="btn" href="#agendar">Ver horários livres</a><a class="btn ghost" href="https://www.instagram.com/massoterapeuta_gustavo_" target="_blank" rel="noopener">@massoterapeuta_gustavo_</a></div>
+</div></div>
+
+<section id="servicos"><h2>Suas massagens</h2><p class="sub">Dois caminhos, o mesmo cuidado: corpo leve, mente em paz e você conectado com a natureza. 🍃</p>
+<div class="cards">
+<article class="card"><div class="ico">🌅</div><h3>Massagem Relaxante</h3><p>Para desacelerar, soltar a tensão do dia e sair renovado. Ideal para quem vive na correria e precisa respirar.</p></article>
+<article class="card"><div class="ico">🌿</div><h3>Massagem Desportiva</h3><p>Para quem treina e quer recuperar o corpo, aliviar a musculatura e voltar mais leve para o próximo treino.</p></article>
+</div></section>
+
+<section id="agendar"><h2>Agende seu horário</h2><p class="sub">Escolha o serviço, a data e um horário livre. Horário que já foi reservado aparece bloqueado — assim ninguém marca por cima de ninguém. 🌙</p>
+<form class="booking" id="form">
+<label for="servico">Qual massagem você quer?</label>
+<select id="servico" required><option value="Massagem Relaxante">🌅 Massagem Relaxante</option><option value="Massagem Desportiva">🌿 Massagem Desportiva</option></select>
+<div class="grid"><div><label for="data">Data</label><input type="date" id="data" required></div>
+<div><label>Horários livres</label><div class="slots" id="slots"></div><p class="hint" id="slotHint"></p></div></div>
+<div class="grid"><div><label for="nome">Seu nome</label><input id="nome" required placeholder="Como posso te chamar?"></div>
+<div><label for="fone">Seu WhatsApp</label><input id="fone" required inputmode="tel" placeholder="(83) 9 0000-0000"></div></div>
+<label for="obs">Algo que eu deva saber? (opcional)</label><textarea id="obs" rows="2" placeholder="Ex.: dor nas costas, primeiro atendimento..."></textarea>
+<p style="margin-top:22px"><button class="btn" type="submit" style="width:100%;font-size:1.05rem">Confirmar e enviar pelo WhatsApp</button></p>
+<p class="hint">Ao confirmar, o horário fica reservado para você e a confirmação abre direto no meu WhatsApp.</p>
+<div class="ok" id="ok"></div>
+</form></section>
+
+<section id="como"><h2>Como funciona</h2><p class="sub">Simples, do seu jeito:</p>
+<div class="steps">
+<div class="step"><span>🍃</span><b>1. Você escolhe</b>Serviço, data e horário livre aqui na página.</div>
+<div class="step"><span>🔒</span><b>2. Horário reservado</b>Ele sai da lista na hora — sem conflito com outro cliente.</div>
+<div class="step"><span>💬</span><b>3. Confirmação no WhatsApp</b>Você me manda a confirmação e a gente combina os detalhes.</div>
+</div></section>
+
+<footer><p><b>Gustavo Massoterapia</b> 🍃 Cajazeiras-PB · <a href="https://www.instagram.com/massoterapeuta_gustavo_" target="_blank" rel="noopener">@massoterapeuta_gustavo_</a></p>
+<p style="margin-top:10px;opacity:.75;font-size:.9rem">Página criada por Alisson Lira</p></footer>
+
+<script>
+const WA='5583994152453';
+const DEF={dias:[1,2,3,4,5,6],horarios:['08:00','09:30','11:00','14:00','15:30','17:00','18:30'],bloqueios:[]};
+const cfg=()=>{try{return {...DEF,...JSON.parse(localStorage.getItem('gustavo_config')||'{}')}}catch(e){return DEF}};
+const bookings=()=>{try{return JSON.parse(localStorage.getItem('gustavo_bookings')||'[]')}catch(e){return[]}};
+let chosen='';
+const dataEl=document.getElementById('data'),slotsEl=document.getElementById('slots'),hint=document.getElementById('slotHint');
+const hoje=new Date();const iso=d=>d.toISOString().slice(0,10);
+dataEl.min=iso(hoje);
+function render(){
+  chosen='';slotsEl.innerHTML='';
+  const v=dataEl.value;if(!v){hint.textContent='Escolha uma data para ver os horários.';return}
+  const c=cfg(),d=new Date(v+'T12:00:00');
+  if(!c.dias.includes(d.getDay())||c.bloqueios.includes(v)){hint.textContent='Nesse dia eu não atendo. Escolha outra data, por favor. 🌞';return}
+  const ocupados=new Set(bookings().filter(b=>b.data===v&&b.status!=='cancelado').map(b=>b.hora));
+  const agora=new Date();let livres=0;
+  c.horarios.forEach(h=>{
+    const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=h;
+    const passado=v===iso(agora)&&h<=agora.toTimeString().slice(0,5);
+    if(ocupados.has(h)||passado){b.disabled=true;b.title=ocupados.has(h)?'Já reservado':'Horário já passou'}
+    else{livres++;b.onclick=()=>{chosen=h;[...slotsEl.children].forEach(x=>x.classList.toggle('sel',x===b))}}
+    slotsEl.appendChild(b);
+  });
+  hint.textContent=livres?livres+' horário(s) livre(s) nesse dia.':'Todos os horários desse dia já foram reservados. Tente outra data. 🌙';
+}
+dataEl.addEventListener('change',render);
+(function(){const d=new Date();for(let i=0;i<30;i++){const t=new Date(d);t.setDate(d.getDate()+i);const c=cfg();if(c.dias.includes(t.getDay())&&!c.bloqueios.includes(iso(t))){dataEl.value=iso(t);break}}render()})();
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!chosen){alert('Escolha um horário livre para continuar.');return}
+  const b={id:Date.now(),servico:servico.value,data:dataEl.value,hora:chosen,nome:nome.value.trim(),fone:fone.value.trim(),obs:obs.value.trim(),status:'reservado',criadoEm:new Date().toISOString()};
+  const all=bookings();
+  if(all.some(x=>x.data===b.data&&x.hora===b.hora&&x.status!=='cancelado')){alert('Esse horário acabou de ser reservado. Escolha outro, por favor.');render();return}
+  all.push(b);localStorage.setItem('gustavo_bookings',JSON.stringify(all));
+  const dt=new Date(b.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+  const msg=`Oi, Gustavo! Sou ${b.nome}. Acabei de agendar pela sua página: ${b.servico}, ${dt} às ${b.hora}.${b.obs?' Obs.: '+b.obs:''} Pode confirmar?`;
+  const ok=document.getElementById('ok');ok.style.display='block';
+  ok.textContent=`Horário reservado, ${b.nome.split(' ')[0]}! ${b.servico} em ${dt} às ${b.hora}. Abrindo seu WhatsApp para confirmar comigo...`;
+  render();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+});
+</script></body></html>

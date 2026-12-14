@@ -3,6 +3,13 @@
 // com id único que nunca foi usado. O sino reacende só para o item novo.
 window.NOVIDADES = [
   {
+    id: "estetica-premium-2026-12-14",
+    data: "14/12/2026",
+    titulo: "Página mais alinhada e fácil de ler",
+    texto: "Centralizei os botões da página e reforcei o contraste dos textos e da agenda, no claro e no escuro.",
+    comoUsar: "É só abrir sua página no celular e conferir."
+  },
+  {
     id: "agenda-diaria-2026-12-14",
     data: "14/12/2026",
     titulo: "Agenda do dia na sua página",

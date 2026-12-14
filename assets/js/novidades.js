@@ -3,6 +3,13 @@
 // com id único que nunca foi usado. O sino reacende só para o item novo.
 window.NOVIDADES = [
   {
+    id: "painel-completo-2026-12-14",
+    data: "14/12/2026",
+    titulo: "Seu painel completo: resumo, clientes e serviços",
+    texto: "Agora seu painel abre com o resumo do dia (atendimentos de hoje, próximos, clientes cadastrados e horários livres hoje). Você também cadastra seus clientes com WhatsApp e preferência de cada um, muda o status de cada atendimento (confirmado, concluído, cancelado ou faltou) e edita seus serviços com duração e preço, se quiser mostrar.",
+    comoUsar: "Use a busca para encontrar cliente ou atendimento rapidinho. Para editar um serviço, toque em Editar na parte \"Seus serviços\" — o que salvar aparece para escolher na sua página, neste aparelho. O cliente de exemplo é só para mostrar como fica: pode apagar."
+  },
+  {
     id: "estetica-premium-2026-12-14",
     data: "14/12/2026",
     titulo: "Página mais alinhada e fácil de ler",

@@ -234,4 +234,14 @@ function renderAgenda(){
 }
 renderAgenda();
 window.addEventListener('storage',e=>{if(e.key==='gustavo_bookings'||e.key==='gustavo_config'){renderAgenda();render()}});
+</script><script>
+// Serviços editáveis no painel (admin.html): reflete nome/duração/preço salvos neste aparelho.
+(function(){function aplicar(){try{const v=JSON.parse(localStorage.getItem('gustavo_servicos')||'null');
+ if(!Array.isArray(v)||!v.length)return;const sel=document.getElementById('servico');if(!sel)return;
+ const atual=sel.value;sel.innerHTML='';
+ v.forEach(x=>{const o=document.createElement('option');o.value=x.nome;
+  o.textContent=x.nome+([x.duracao,x.preco].filter(Boolean).length?' — '+[x.duracao,x.preco].filter(Boolean).join(' · '):'');
+  sel.appendChild(o)});
+ if([...sel.options].some(o=>o.value===atual))sel.value=atual}catch(e){}}
+ aplicar();window.addEventListener('storage',aplicar)})();
 </script></body></html>

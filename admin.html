@@ -14,7 +14,24 @@ label{font-weight:700;display:block;margin:14px 0 6px}input,textarea{width:100%;
 .bell{position:relative;background:#fff;border:1px solid #e9e1d5;border-radius:999px;width:44px;height:44px;font-size:1.15rem;cursor:pointer}
 .badge{position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
 #news{display:none}.news-item{padding:12px 0;border-bottom:1px solid #efe8dc}.novo{background:#b4762a;color:#fff;font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 8px}
-@media(prefers-color-scheme:dark){body{background:#1c1410;color:#fff7ed}.card{background:#2a1e16;border-color:#3f2d20}input,textarea,.dia,.bell,.btn.ghost{background:#1c1410;color:#fff7ed;border-color:#57402c}}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.metric{background:#faf8f4;border:1px solid #e9e1d5;border-radius:18px;padding:16px}
+.metric b{display:block;font-size:1.9rem;line-height:1.1;color:#b4762a}.metric span{font-weight:700;font-size:.92rem}
+.metric small{display:block;color:#7a6f63;margin-top:3px}
+select{padding:10px 12px;border:1.5px solid #e9e1d5;border-radius:12px;font:inherit;background:#fff;color:#1e1a16}
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:12px 0}
+.filtros input{width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tag.conf{background:#dbeafe;color:#1e40af}.tag.conc{background:#dcfce7;color:#166534}
+.tag.falt{background:#fef3c7;color:#92400e}.tag.aguard{background:#f3e8d8;color:#8a5a1d}
+.exemplo{background:#b4762a;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:640px){.metrics{grid-template-columns:1fr 1fr}.filtros,.grid2{grid-template-columns:1fr}body{padding:14px}.card{padding:18px}}
+@media(prefers-color-scheme:dark){body{background:#1c1410;color:#fff7ed}.card{background:#2a1e16;border-color:#3f2d20}input,textarea,.dia,.bell,.btn.ghost,select{background:#1c1410;color:#fff7ed;border-color:#57402c}
+.metric{background:#1c1410;border-color:#57402c}.metric small{color:#d8c5b2}
+.tag.conf{background:#1e3a5f;color:#bfdbfe}.tag.conc{background:#14532d;color:#bbf7d0}
+.tag.falt{background:#713f12;color:#fde68a}.tag.aguard{background:#57402c;color:#f3d9ae}
+.tag.off{background:#5f1d1d;color:#fecaca}.muted{color:#d8c5b2}.item,.news-item{border-bottom-color:#57402c}}
 </style></head><body><div class="wrap">
 <div id="login" class="card" style="max-width:420px;margin:8vh auto">
 <h1>Seu painel, Gustavo</h1><p class="muted">Entre para ver seus agendamentos e ajustar seus horários.</p>
@@ -27,7 +44,46 @@ label{font-weight:700;display:block;margin:14px 0 6px}input,textarea{width:100%;
 
 <div class="card" id="news"><h2 style="margin-top:0">Novidades do seu painel</h2><div id="newsList"></div></div>
 
-<div class="card"><h2 style="margin-top:0">Próximos atendimentos</h2><div id="lista"></div></div>
+<div class="card"><h2 style="margin-top:0">Resumo do seu dia</h2>
+<p class="muted">Um olhar rápido para hoje e para o que vem pela frente.</p>
+<div class="metrics" id="metrics"></div></div>
+
+<div class="card"><h2 style="margin-top:0">Atendimentos</h2>
+<div class="filtros">
+<input id="buscaAtend" type="search" placeholder="Buscar por cliente ou serviço..." autocomplete="off">
+<select id="filtroStatus"><option value="">Todos os status</option><option value="reservado">Aguardando confirmação</option><option value="confirmado">Confirmado</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option><option value="faltou">Faltou</option></select>
+<select id="filtroPeriodo"><option value="proximos">Próximos</option><option value="hoje">Só hoje</option><option value="todos">Todos (inclui passados)</option></select>
+</div><div id="lista"></div></div>
+
+<div class="card"><h2 style="margin-top:0">Seus clientes</h2>
+<p class="muted">Cadastre quem atende com você: nome, WhatsApp e a preferência de cada um (pressão, região que mais dói, horário favorito...).</p>
+<label for="buscaCliente">Buscar cliente</label>
+<input id="buscaCliente" type="search" placeholder="Digite nome, WhatsApp ou preferência..." autocomplete="off">
+<div id="clientesLista" style="margin-top:6px"></div>
+<h2 id="clienteFormTitulo">Cadastrar cliente</h2>
+<div class="grid2">
+<div><label for="cNome">Nome *</label><input id="cNome" placeholder="Nome do cliente"></div>
+<div><label for="cWhats">WhatsApp</label><input id="cWhats" type="tel" inputmode="tel" placeholder="(83) 9 9999-9999"></div>
+</div>
+<label for="cObs">Observação / preferência</label>
+<textarea id="cObs" rows="2" placeholder="Ex.: prefere pressão forte, foco nas costas, costuma vir às sextas..."></textarea>
+<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="salvarCliente">Salvar cliente</button>
+<button class="btn ghost" id="cancelarCliente" style="display:none">Cancelar edição</button></p>
+<p class="muted" id="clienteOk"></p></div>
+
+<div class="card"><h2 style="margin-top:0">Seus serviços</h2>
+<p class="muted">Edite nome, duração e preço (se quiser mostrar) de cada massagem. O que você salvar aqui é o que aparece para escolher na sua página, neste aparelho.</p>
+<div id="servicosLista"></div>
+<h2 id="servicoFormTitulo">Adicionar serviço</h2>
+<div class="grid2">
+<div><label for="sNome">Nome do serviço *</label><input id="sNome" placeholder="Ex.: Massagem Relaxante"></div>
+<div><label for="sDuracao">Duração (opcional)</label><input id="sDuracao" placeholder="Ex.: 60 min"></div>
+</div>
+<label for="sPreco">Preço (opcional — deixe vazio para não mostrar)</label>
+<input id="sPreco" placeholder="Ex.: R$ 120">
+<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="salvarServico">Salvar serviço</button>
+<button class="btn ghost" id="cancelarServico" style="display:none">Cancelar edição</button></p>
+<p class="muted" id="servicoOk"></p></div>
 
 <div class="card"><h2 style="margin-top:0">Seus dias e horários</h2>
 <label>Dias em que você atende</label><div class="dias" id="dias"></div>
@@ -45,21 +101,124 @@ const cfg=()=>{try{return {...DEF,...JSON.parse(localStorage.getItem('gustavo_co
 const saveCfg=c=>localStorage.setItem('gustavo_config',JSON.stringify(c));
 const bookings=()=>{try{return JSON.parse(localStorage.getItem('gustavo_bookings')||'[]')}catch(e){return[]}};
 const NOMES=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-function show(){const on=sessionStorage.getItem('gustavo_admin')==='1';login.style.display=on?'none':'block';panel.style.display=on?'block':'none';if(on){renderAll();renderNews()}}
-entrar.onclick=()=>{if(u.value.trim()==='gustavo'&&p.value==='demo123'){sessionStorage.setItem('gustavo_admin','1');show()}else erro.textContent='Usuário ou senha não conferem. Tenta de novo.'};
-sair.onclick=()=>{sessionStorage.removeItem('gustavo_admin');show()};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const STATUS={reservado:['aguardando confirmação','aguard'],confirmado:['confirmado','conf'],concluido:['concluído','conc'],cancelado:['cancelado','off'],faltou:['faltou','falt']};
+const clientes=()=>{try{const v=JSON.parse(localStorage.getItem('gustavo_clientes')||'null');if(Array.isArray(v))return v}catch(e){}
+ const ex=[{id:'exemplo',exemplo:true,nome:'Cliente exemplo',whatsapp:'',obs:'Exemplo de cadastro: apague ou edite com os dados de um cliente de verdade.'}];
+ localStorage.setItem('gustavo_clientes',JSON.stringify(ex));return ex};
+const saveClientes=v=>localStorage.setItem('gustavo_clientes',JSON.stringify(v));
+const SERV_DEF=[{id:'relaxante',nome:'Massagem Relaxante',duracao:'',preco:''},{id:'desportiva',nome:'Massagem Desportiva',duracao:'',preco:''}];
+const servicos=()=>{try{const v=JSON.parse(localStorage.getItem('gustavo_servicos')||'null');if(Array.isArray(v)&&v.length)return v}catch(e){}return SERV_DEF.map(x=>({...x}))};
+const saveServicos=v=>localStorage.setItem('gustavo_servicos',JSON.stringify(v));
+let editCliente=null,editServico=null;
+function show(){const on=localStorage.getItem('gustavo_admin')==='1'||sessionStorage.getItem('gustavo_admin')==='1';login.style.display=on?'none':'block';panel.style.display=on?'block':'none';if(on){renderAll();renderNews()}}
+entrar.onclick=async()=>{let ok=false;
+ try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p.value));
+ ok=u.value.trim()==='gustavo'&&[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')==='d3ad9315b7be5dd53b31a273b3b3aba5defe700808305aa16a3062b76658a791'}catch(e){}
+ if(ok){localStorage.setItem('gustavo_admin','1');show()}else erro.textContent='Usuário ou senha não conferem. Tenta de novo.'};
+sair.onclick=()=>{localStorage.removeItem('gustavo_admin');sessionStorage.removeItem('gustavo_admin');show()};
 function renderAll(){
  const c=cfg();
  dias.innerHTML=NOMES.map((n,i)=>`<button type="button" class="dia ${c.dias.includes(i)?'on':''}" data-d="${i}">${n}</button>`).join('');
  dias.querySelectorAll('.dia').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
  horarios.value=c.horarios.join('\n');
- const hoje=new Date().toISOString().slice(0,10);
- const prox=bookings().filter(b=>b.data>=hoje).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
- lista.innerHTML=prox.length?prox.map(b=>`<div class="item"><div><b>${new Date(b.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})} às ${b.hora}</b> — ${b.servico}<br><span class="muted">${b.nome} · ${b.fone}${b.obs?' · '+b.obs:''}</span></div><div style="display:flex;gap:8px;align-items:center"><span class="tag ${b.status==='cancelado'?'off':''}">${b.status==='cancelado'?'cancelado':'reservado'}</span>${b.status!=='cancelado'?`<button class="btn ghost small" data-cancel="${b.id}">Cancelar</button>`:''}</div></div>`).join(''):'<p class="muted">Nenhum agendamento por enquanto. Quando alguém reservar na página, aparece aqui.</p>';
- lista.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{if(!confirm('Cancelar este agendamento? O horário volta a ficar livre na página.'))return;const all=bookings();const t=all.find(x=>x.id==b.dataset.cancel);if(t)t.status='cancelado';localStorage.setItem('gustavo_bookings',JSON.stringify(all));renderAll()});
+ const hoje=hojeISO(),todos=bookings();
+ const ativos=todos.filter(b=>b.status!=='cancelado');
+ const deHoje=ativos.filter(b=>b.data===hoje);
+ const proximos=ativos.filter(b=>b.data>=hoje);
+ const atendeHoje=c.dias.includes(new Date(hoje+'T12:00:00').getDay())&&!c.bloqueios.includes(hoje);
+ const agora=new Date().toTimeString().slice(0,5);
+ const livresHoje=atendeHoje?c.horarios.filter(h=>h>agora&&!deHoje.some(b=>b.hora===h)).length:0;
+ const nClientes=clientes().filter(x=>!x.exemplo).length;
+ metrics.innerHTML=
+  `<div class="metric"><b>${deHoje.length}</b><span>Atendimentos hoje</span><small>${deHoje.length?deHoje.slice().sort((a,b)=>a.hora.localeCompare(b.hora)).map(b=>esc(b.hora)).join(' · '):'nenhum marcado para hoje'}</small></div>`+
+  `<div class="metric"><b>${proximos.length}</b><span>Próximos atendimentos</span><small>${proximos.length?'a partir de hoje, sem os cancelados':'agenda livre por enquanto'}</small></div>`+
+  `<div class="metric"><b>${nClientes}</b><span>Clientes cadastrados</span><small>${nClientes?'na sua lista aqui do painel':'cadastre o primeiro aqui embaixo'}</small></div>`+
+  `<div class="metric"><b>${livresHoje}</b><span>Horários livres hoje</span><small>${atendeHoje?'ainda dá para encaixar alguém':'hoje você não atende'}</small></div>`;
+ const termo=(buscaAtend.value||'').trim().toLocaleLowerCase('pt-BR');
+ let vis=todos.filter(b=>{
+  if(filtroPeriodo.value==='proximos'&&b.data<hoje)return false;
+  if(filtroPeriodo.value==='hoje'&&b.data!==hoje)return false;
+  if(filtroStatus.value&&(b.status||'reservado')!==filtroStatus.value)return false;
+  if(termo&&!((b.nome||'')+' '+(b.servico||'')).toLocaleLowerCase('pt-BR').includes(termo))return false;
+  return true}).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ if(filtroPeriodo.value==='todos')vis.reverse();
+ lista.innerHTML=vis.length?vis.map(b=>{const st=STATUS[b.status]||STATUS.reservado;
+  return `<div class="item"><div><b>${new Date(b.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})} às ${esc(b.hora)}</b> — ${esc(b.servico)}<br><span class="muted">${esc(b.nome)} · ${esc(b.fone)}${b.obs?' · '+esc(b.obs):''}</span></div>
+  <div class="acoes"><span class="tag ${st[1]}">${st[0]}</span>
+  <select data-status="${b.id}" aria-label="Status do atendimento">
+   <option value="reservado" ${!b.status||b.status==='reservado'?'selected':''}>Aguardando confirmação</option>
+   <option value="confirmado" ${b.status==='confirmado'?'selected':''}>Confirmado</option>
+   <option value="concluido" ${b.status==='concluido'?'selected':''}>Concluído</option>
+   <option value="faltou" ${b.status==='faltou'?'selected':''}>Faltou</option>
+   <option value="cancelado" ${b.status==='cancelado'?'selected':''}>Cancelado</option></select></div></div>`}).join('')
+ :'<p class="muted">'+(todos.length?'Nenhum atendimento com esse filtro.':'Nenhum agendamento por enquanto. Quando alguém reservar na página, aparece aqui.')+'</p>';
+ lista.querySelectorAll('[data-status]').forEach(sel=>sel.onchange=()=>{
+  if(sel.value==='cancelado'&&!confirm('Cancelar este agendamento? O horário volta a ficar livre na página.')){renderAll();return}
+  const all=bookings(),t=all.find(x=>x.id==sel.dataset.status);
+  if(t)t.status=sel.value;localStorage.setItem('gustavo_bookings',JSON.stringify(all));renderAll()});
+ renderClientes();renderServicos();
  bloqLista.innerHTML=c.bloqueios.length?c.bloqueios.slice().sort().map(d=>`<div class="item"><span>${new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}</span><button class="btn ghost small" data-unbloq="${d}">Desbloquear</button></div>`).join(''):'<p class="muted">Nenhuma folga bloqueada.</p>';
  bloqLista.querySelectorAll('[data-unbloq]').forEach(b=>b.onclick=()=>{const cc=cfg();cc.bloqueios=cc.bloqueios.filter(x=>x!==b.dataset.unbloq);saveCfg(cc);renderAll()});
 }
+function renderClientes(){
+ const termo=(buscaCliente.value||'').trim().toLocaleLowerCase('pt-BR');
+ const vis=clientes().filter(x=>!termo||((x.nome||'')+' '+(x.whatsapp||'')+' '+(x.obs||'')).toLocaleLowerCase('pt-BR').includes(termo))
+  .sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR'));
+ clientesLista.innerHTML=vis.length?vis.map(x=>{const fone=(x.whatsapp||'').replace(/\D/g,'');
+  return `<div class="item"><div><b>${esc(x.nome)}</b> ${x.exemplo?'<span class="exemplo">exemplo</span>':''}<br>
+  <span class="muted">${x.whatsapp?esc(x.whatsapp):'sem WhatsApp cadastrado'}${x.obs?' · '+esc(x.obs):''}</span></div>
+  <div class="acoes">${fone.length>=10&&!x.exemplo?`<a class="btn ghost small" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${fone.length<=11?'55'+fone:fone}">WhatsApp</a>`:''}
+  <button class="btn ghost small" data-edit-cliente="${x.id}">Editar</button>
+  <button class="btn ghost small" data-del-cliente="${x.id}">Excluir</button></div></div>`}).join('')
+ :'<p class="muted">Nenhum cliente encontrado. Cadastre o primeiro no formulário aqui embaixo.</p>';
+ clientesLista.querySelectorAll('[data-edit-cliente]').forEach(b=>b.onclick=()=>{
+  const x=clientes().find(y=>y.id==b.dataset.editCliente);if(!x)return;
+  editCliente=x.id;cNome.value=x.nome||'';cWhats.value=x.whatsapp||'';cObs.value=x.obs||'';
+  clienteFormTitulo.textContent='Editar cliente';cancelarCliente.style.display='';cNome.focus()});
+ clientesLista.querySelectorAll('[data-del-cliente]').forEach(b=>b.onclick=()=>{
+  if(!confirm('Excluir este cliente da sua lista?'))return;
+  saveClientes(clientes().filter(y=>y.id!=b.dataset.delCliente));renderAll()});
+}
+function limparCliente(){editCliente=null;cNome.value='';cWhats.value='';cObs.value='';
+ clienteFormTitulo.textContent='Cadastrar cliente';cancelarCliente.style.display='none'}
+salvarCliente.onclick=()=>{
+ const nome=cNome.value.trim();
+ if(!nome){clienteOk.textContent='Escreva o nome do cliente para salvar.';cNome.focus();return}
+ const all=clientes();
+ if(editCliente){const x=all.find(y=>y.id==editCliente);
+  if(x)Object.assign(x,{nome,whatsapp:cWhats.value.trim(),obs:cObs.value.trim(),exemplo:false})}
+ else all.push({id:Date.now(),nome,whatsapp:cWhats.value.trim(),obs:cObs.value.trim()});
+ saveClientes(all);limparCliente();clienteOk.textContent='Cliente '+nome+' salvo.';renderAll()};
+cancelarCliente.onclick=()=>{limparCliente();clienteOk.textContent=''};
+buscaCliente.oninput=renderClientes;
+buscaAtend.oninput=renderAll;filtroStatus.onchange=renderAll;filtroPeriodo.onchange=renderAll;
+function renderServicos(){
+ servicosLista.innerHTML=servicos().map(x=>`<div class="item"><div><b>${esc(x.nome)}</b><br>
+  <span class="muted">${[x.duracao,x.preco].filter(Boolean).map(esc).join(' · ')||'duração e preço ainda não informados'}</span></div>
+  <div class="acoes"><button class="btn ghost small" data-edit-servico="${x.id}">Editar</button>
+  <button class="btn ghost small" data-del-servico="${x.id}">Excluir</button></div></div>`).join('');
+ servicosLista.querySelectorAll('[data-edit-servico]').forEach(b=>b.onclick=()=>{
+  const x=servicos().find(y=>y.id==b.dataset.editServico);if(!x)return;
+  editServico=x.id;sNome.value=x.nome||'';sDuracao.value=x.duracao||'';sPreco.value=x.preco||'';
+  servicoFormTitulo.textContent='Editar serviço';cancelarServico.style.display='';sNome.focus()});
+ servicosLista.querySelectorAll('[data-del-servico]').forEach(b=>b.onclick=()=>{
+  if(servicos().length<=1){servicoOk.textContent='Deixe pelo menos um serviço na página.';return}
+  if(!confirm('Excluir este serviço da sua página?'))return;
+  saveServicos(servicos().filter(y=>y.id!=b.dataset.delServico));renderAll()});
+}
+function limparServico(){editServico=null;sNome.value='';sDuracao.value='';sPreco.value='';
+ servicoFormTitulo.textContent='Adicionar serviço';cancelarServico.style.display='none'}
+salvarServico.onclick=()=>{
+ const nome=sNome.value.trim();
+ if(!nome){servicoOk.textContent='Escreva o nome do serviço para salvar.';sNome.focus();return}
+ const all=servicos(),dados={nome,duracao:sDuracao.value.trim(),preco:sPreco.value.trim()};
+ if(editServico){const x=all.find(y=>y.id==editServico);if(x)Object.assign(x,dados)}
+ else all.push({id:Date.now(),...dados});
+ saveServicos(all);limparServico();servicoOk.textContent='Serviço '+nome+' salvo. Já aparece para escolher na página, neste aparelho.';renderAll()};
+cancelarServico.onclick=()=>{limparServico();servicoOk.textContent=''};
+window.addEventListener('storage',()=>{if(localStorage.getItem('gustavo_admin')==='1')renderAll()});
 salvarCfg.onclick=()=>{const c=cfg();c.dias=[...dias.querySelectorAll('.dia.on')].map(b=>+b.dataset.d);
  c.horarios=[...new Set(horarios.value.split(/\s+/).map(s=>s.trim()).filter(s=>/^\d{2}:\d{2}$/.test(s)))].sort();
  saveCfg(c);cfgOk.textContent='Salvo! A página já mostra os novos dias e horários.';renderAll()};

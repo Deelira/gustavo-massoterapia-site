@@ -3,6 +3,13 @@
 // com id único que nunca foi usado. O sino reacende só para o item novo.
 window.NOVIDADES = [
   {
+    id: "nicho-completo-2026-12-15",
+    data: "15/12/2026",
+    titulo: "Lembrete, lista de espera, pacote com saldo e vale-presente",
+    texto: "Seu sistema ganhou o pacote completo de agenda: lembrete/confirmação no WhatsApp com mensagem pronta, lista de espera quando a agenda lotar, avaliação pós-atendimento (só aparece a que você aprovar), sinal Pix configurável por você, pacote de sessões com saldo controlado aqui no painel e vale-presente com código para você enviar.",
+    comoUsar: "Nos próximos atendimentos, toque em “Lembrar / confirmar”. Cadastre o pacote do cliente e baixe 1 sessão a cada atendimento. Para presentear, gere o vale aqui e envie o código pelo WhatsApp."
+  },
+  {
     id: "painel-completo-2026-12-14",
     data: "14/12/2026",
     titulo: "Seu painel completo: resumo, clientes e serviços",

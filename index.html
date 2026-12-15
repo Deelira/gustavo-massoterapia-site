@@ -180,9 +180,9 @@ document.getElementById('form').addEventListener('submit',e=>{
   if(all.some(x=>x.data===b.data&&x.hora===b.hora&&x.status!=='cancelado')){alert('Esse horário acabou de ser reservado. Escolha outro, por favor.');render();return}
   all.push(b);localStorage.setItem('gustavo_bookings',JSON.stringify(all));
   const dt=new Date(b.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
-  const msg=`Oi, Gustavo! Sou ${b.nome}. Acabei de agendar pela sua página: ${b.servico}, ${dt} às ${b.hora}.${b.obs?' Obs.: '+b.obs:''} Pode confirmar?`;
+  const msg=`Oi, Gustavo! Sou ${b.nome}. Acabei de agendar pela sua página: ${b.servico}, ${dt} às ${b.hora}.${b.obs?' Obs.: '+b.obs:''} Pode confirmar? Aguardo a confirmação e o lembrete no dia.`;
   const ok=document.getElementById('ok');ok.style.display='block';
-  ok.textContent=`Horário reservado, ${b.nome.split(' ')[0]}! ${b.servico} em ${dt} às ${b.hora}. Abrindo seu WhatsApp para confirmar comigo...`;
+  ok.textContent=`Horário reservado, ${b.nome.split(' ')[0]}! ${b.servico} em ${dt} às ${b.hora}. Abrindo seu WhatsApp para confirmar comigo. Você recebe a confirmação e um lembrete no dia.`;
   render();renderAgenda();window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
 });
 
@@ -244,4 +244,5 @@ window.addEventListener('storage',e=>{if(e.key==='gustavo_bookings'||e.key==='gu
   sel.appendChild(o)});
  if([...sel.options].some(o=>o.value===atual))sel.value=atual}catch(e){}}
  aplicar();window.addEventListener('storage',aplicar)})();
-</script></body></html>
+</script><script src="assets/js/nicho-plus.js"></script>
+</body></html>
